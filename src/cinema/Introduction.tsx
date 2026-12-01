@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { markSpokenWord, setSpeechActive } from './speechMotion'
+import { useEffect, useRef, useState } from 'react'
+import { introductionClip } from './footage'
 
 const dialogue = [
   "Hello, I'm Tamilselvan.",
@@ -16,12 +16,12 @@ export function Introduction({ scenePaused }: { scenePaused: boolean }) {
   const [volume, setVolume] = useState(.8)
   const [unavailable, setUnavailable] = useState(false)
   const speech = window.speechSynthesis
+  const clip = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
     speech?.getVoices()
     return () => {
       speech?.cancel()
-      setSpeechActive(false)
     }
   }, [speech])
 
@@ -39,7 +39,6 @@ export function Introduction({ scenePaused }: { scenePaused: boolean }) {
   function toggle() {
     if (playing) {
       speech.cancel()
-      setSpeechActive(false)
       setPlaying(false)
       return
     }
@@ -55,18 +54,10 @@ export function Introduction({ scenePaused }: { scenePaused: boolean }) {
     }
     line.voice = voice
     line.volume = volume
-    line.onstart = () => setSpeechActive(true)
-    line.onboundary = event => {
-      if (event.name !== 'word') return
-      const token = line.text.slice(event.charIndex).match(/^\S+/)?.[0] ?? ''
-      markSpokenWord(token)
-    }
     line.onend = () => {
-      setSpeechActive(false)
       setPlaying(false)
     }
     line.onerror = event => {
-      setSpeechActive(false)
       setPlaying(false)
       if (event.error !== 'canceled' && event.error !== 'interrupted') setUnavailable(true)
     }
@@ -76,14 +67,17 @@ export function Introduction({ scenePaused }: { scenePaused: boolean }) {
   }
 
   return <details className="introduction" onToggle={event => {
-    if (!event.currentTarget.open && playing) toggle()
+    if (event.currentTarget.open) return
+    clip.current?.pause()
+    if (playing) toggle()
   }}>
     <summary className="button button-secondary">Introduction</summary>
     <div className="introduction-card">
-      {speech && <button className="button button-secondary" type="button" onClick={toggle} disabled={scenePaused && !playing}>
+      {introductionClip && <video ref={clip} className="introduction-video" src={introductionClip} controls playsInline preload="none" aria-label="Introduction video" />}
+      {!introductionClip && speech && <button className="button button-secondary" type="button" onClick={toggle} disabled={scenePaused && !playing}>
         {playing ? 'Stop narration' : 'Play narration'}
       </button>}
-      {speech && <label className="introduction-volume">
+      {!introductionClip && speech && <label className="introduction-volume">
         Volume
         <input type="range" min="0" max="1" step=".1" value={volume} disabled={playing}
           onChange={event => setVolume(event.currentTarget.valueAsNumber)} />

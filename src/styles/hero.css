@@ -17,10 +17,7 @@
 .hero-copy {
   width: min(56%, 42rem);
   padding: clamp(1.15rem, 3.3vw, 3rem);
-  border: 1px solid var(--glass-line);
-  border-radius: clamp(1.35rem, 3vw, 2.5rem);
-  background: var(--hero-glass);
-  box-shadow: var(--glass-shadow);
+  background: linear-gradient(90deg, rgb(8 10 22 / .23), transparent);
 }
 .hero-playback { display: flex; align-items: center; gap: .45rem; }
 .hero-greeting { margin-bottom: .75rem; color: var(--cinema-accent); font-weight: 700; }
@@ -88,14 +85,9 @@
   font-size: .88rem;
 }
 .introduction-card p { margin: .55rem 0; }
-@media (prefers-reduced-motion: no-preference) {
-  #root:has(.cinematic-world[data-ready="true"]) .circuit-passage { min-height: 57svh; }
-}
-@media (max-width: 48rem) and (prefers-reduced-motion: no-preference) {
-  #root:has(.cinematic-world[data-ready="true"]) .circuit-passage { min-height: 32svh; }
-}
 @media (max-width: 40rem) {
   .introduction-card { position: fixed; inset: auto var(--gutter) 1rem; width: auto; }
 }
 .introduction-volume { display: flex; align-items: center; gap: .75rem; margin-top: .5rem; }
 .introduction-volume input { min-height: 2rem; accent-color: var(--cinema-accent); }
+.introduction-video { width: 100%; margin-bottom: .6rem; }

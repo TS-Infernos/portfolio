@@ -6,59 +6,46 @@
   pointer-events: none;
   background: linear-gradient(145deg, #060916, #10132d 57%, #0a091b);
 }
-.atmosphere-parallax {
-  position: absolute;
-  inset: -18%;
-  perspective: 850px;
-  perspective-origin: 62% 50%;
-}
-.atmosphere-field,
-.atmosphere-halo {
+#root { position: relative; isolation: isolate; }
+.scene-camera, .scene-still, .scene-video, .scene-shade {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
 }
-.atmosphere-field {
-  background:
-    radial-gradient(ellipse at 68% 42%, rgb(185 152 234 / .34), transparent 20%),
-    radial-gradient(ellipse at 74% 48%, rgb(86 64 166 / .60), transparent 43%),
-    radial-gradient(ellipse at 40% 62%, rgb(51 76 155 / .52), transparent 39%),
-    radial-gradient(ellipse at 27% 37%, rgb(77 132 170 / .26), transparent 29%);
-  animation: air-drift 46s ease-in-out infinite alternate;
+.scene-camera { transform-origin: 70% 55%; }
+.scene-still, .scene-video { object-fit: cover; object-position: 66% center; }
+.scene-rooftop, .scene-video { opacity: 0; transition: opacity .65s ease; }
+.atmosphere[data-chapter="contact"] .scene-rooftop, .scene-video[data-current="true"] { opacity: 1; }
+.scene-shade {
+  background: linear-gradient(90deg, rgb(6 9 22 / .94), rgb(6 9 22 / .69) 39%, rgb(6 9 22 / .14) 75%),
+    linear-gradient(0deg, var(--page), transparent 32%);
 }
-.atmosphere-halo {
-  inset: 13% -4% 11% 5%;
-  background:
-    radial-gradient(ellipse at 61% 50%, rgb(221 211 250 / .32), transparent 16%),
-    radial-gradient(ellipse at 61% 50%, transparent 22%, rgb(167 147 232 / .22) 30%, transparent 39%),
-    radial-gradient(ellipse at 61% 50%, transparent 33%, rgb(134 178 237 / .14) 41%, transparent 53%);
-  mask-image: linear-gradient(110deg, transparent 12%, #000 62%, transparent 97%);
-  transform: rotate(-19deg) scaleY(.69);
-  animation: galaxy-arc 62s ease-in-out infinite alternate;
+.atmosphere:not([data-chapter="home"]) .scene-shade {
+  background: linear-gradient(90deg, rgb(8 10 22 / .89), rgb(8 10 22 / .48)),
+    linear-gradient(0deg, rgb(8 10 22 / .91), transparent 60%);
 }
-.atmosphere::after {
-  content: "";
+.scene-cutout {
+  inset: auto 0 0;
+  height: calc(100% - 5.25rem);
+  object-fit: contain;
+  object-position: 63% bottom;
+  transform: translateX(10%);
+  mask-image: linear-gradient(180deg, transparent, #000 4%, #000 93%, transparent);
+}
+.scene-footlight {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(98deg, var(--page), transparent 70%);
-  opacity: .38;
+  inset: auto 0 0;
+  height: 14%;
+  background: linear-gradient(0deg, var(--page), transparent);
 }
 .site-progress {
   position: absolute;
-  z-index: 1;
   inset: 0 0 auto;
+  z-index: 1;
   height: 2px;
   transform-origin: left;
   background: linear-gradient(90deg, var(--cinema-blue), var(--cinema-accent));
-}
-#root { position: relative; isolation: isolate; }
-.atmosphere[data-paused="true"] :is(.atmosphere-field, .atmosphere-halo) { animation-play-state: paused; }
-@keyframes air-drift {
-  from { transform: translate3d(-4%, 2%, 0) rotate(-6deg) scale(1.12); }
-  to { transform: translate3d(5%, -3%, 0) rotate(6deg) scale(1.19); }
-}
-@keyframes galaxy-arc {
-  from { transform: rotate(-19deg) scaleY(.69); }
-  to { transform: translate3d(-3%, 1%, 38px) rotate(-9deg) scaleY(.76); }
 }
 .section .section-heading::after {
   content: "";
@@ -67,58 +54,23 @@
   height: 1px;
   margin-top: .9rem;
   background: linear-gradient(90deg, var(--cinema-accent), transparent);
-  transform-origin: left;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .enter-active .section-heading::after { animation: section-line .65s ease-out both; }
-  @keyframes section-line {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
+.cinema-passage { min-height: 58svh; }
+@media (max-width: 48rem) {
+  .scene-cutout {
+    inset: 4.8rem auto auto 50%;
+    width: auto;
+    height: clamp(17rem, 47svh, 24rem);
+    aspect-ratio: 16 / 9;
+    max-width: none;
+    object-position: center;
+    transform: translateX(-66%);
   }
+  .scene-shade { background: linear-gradient(180deg, rgb(8 10 22 / .09), transparent 34%, var(--page) 68%); }
+  .scene-footlight { display: none; }
+  .cinema-passage { min-height: 40svh; }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.atmosphere-field, .atmosphere-halo) { animation: none; }
+  .scene-rooftop, .scene-video { transition: none; }
+  .cinema-passage { display: none; }
 }
-.cinematic-world {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-}
-.cinematic-world[data-ready="true"] { opacity: .92; }
-.atmosphere-subject {
-  position: absolute;
-  inset: clamp(4.5rem, 9svh, 6rem) 0 0;
-  transform-origin: 74% 55%;
-}
-.atmosphere-subject img {
-  position: absolute;
-  left: 74%;
-  bottom: 0;
-  display: block;
-  height: 100%;
-  width: auto;
-  max-width: none;
-  aspect-ratio: 9 / 16;
-  transform: translateX(-50%);
-  mask-image: linear-gradient(90deg, transparent 3%, #000 29%, #000 71%, transparent 97%),
-    linear-gradient(180deg, transparent 2%, #000 16%, #000 92%, transparent);
-  mask-composite: intersect;
-}
-.atmosphere-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(95deg, rgb(8 10 22 / .53), rgb(8 10 22 / .12));
-}
-@media (max-width: 48rem) {
-  .atmosphere-subject {
-    inset: 4.8rem 0 auto;
-    height: clamp(17rem, 47svh, 24rem);
-    transform-origin: center;
-  }
-  .atmosphere-subject img { left: 50%; }
-  .atmosphere-scrim { background: linear-gradient(180deg, rgb(8 10 22 / .35), rgb(8 10 22 / .77)); }
-}
-
-.cinematic-world[data-ready="true"] + .atmosphere-subject { display: none; }

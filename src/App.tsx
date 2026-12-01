@@ -1,5 +1,6 @@
 import { useLayoutEffect, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
+import { hasFootage } from './cinema/footage'
 import { Atmosphere } from './components/Atmosphere'
 import { Navigation } from './components/Navigation'
 import { Brand, Socials } from './components/shared'
@@ -29,7 +30,8 @@ export default function App() {
       <Education />
       <Skills />
       <Experience />
-      <div className="circuit-passage" id="circuit" aria-hidden="true" />
+      {hasFootage('bike-mount') && <div className="cinema-passage" id="bike-mount" aria-hidden="true" />}
+      {hasFootage('circuit') && <div className="cinema-passage" id="circuit" aria-hidden="true" />}
       <Projects />
       <Credentials />
       <Resume />
