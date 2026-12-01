@@ -1,0 +1,73 @@
+﻿:root {
+  color-scheme: dark;
+
+  /* Palette */
+  --midnight-950: #080a16;
+  --midnight-900: #0d1020;
+  --midnight-850: #12162a;
+  --midnight-800: #1a2038;
+  --violet-200: #d9d0ff;
+  --violet-300: #bbafff;
+  --blue-300: #a9c7ff;
+  --white: #fff;
+  --slate-100: #f4f2fc;
+  --slate-300: #c4c3d9;
+
+  /* Roles */
+  --page: var(--midnight-950);
+  --panel: var(--midnight-800);
+  --overlay: var(--midnight-800);
+  --ink: var(--slate-100);
+  --muted: var(--slate-300);
+  --action: var(--violet-300);
+  --night: var(--midnight-900);
+  --on-night: var(--slate-300);
+  --night-line: rgb(211 212 255 / .17);
+  --night-hover: rgb(211 212 255 / .26);
+  --black-glass: rgb(3 4 12 / .44);
+  --error: #ffa9bd;
+  --card: var(--midnight-850);
+  --surface-hover: #1e2541;
+  --nav-surface: rgb(15 18 34 / .77);
+  --line: rgb(197 191 247 / .20);
+  --glass-line: rgb(217 208 255 / .28);
+  --glass-surface: linear-gradient(145deg, rgb(184 171 255 / .12), transparent 58%), rgb(13 16 32 / .64);
+  --hero-glass: linear-gradient(135deg, rgb(184 171 255 / .12), transparent 62%), rgb(8 10 22 / .80);
+  --glass-shadow: inset 0 1px rgb(255 255 255 / .14), 0 20px 55px var(--shadow-color);
+  --border-hover: rgb(198 189 255 / .52);
+  --shadow-color: rgb(2 3 11 / .35);
+  --shadow-action: rgb(140 114 255 / .15);
+
+  --cinema-bg: var(--page);
+  --cinema-ink: var(--ink);
+  --cinema-muted: var(--muted);
+  --cinema-accent: var(--action);
+  --cinema-blue: #6c91fc;
+  --cinema-pink: #a081ed;
+  --cinema-glass: rgb(17 18 38 / .8);
+  --cinema-line: var(--line);
+  --cinema-hover: var(--surface-hover);
+  --atmosphere-blue: rgb(48 87 204 / .57);
+  --atmosphere-violet: rgb(111 79 209 / .70);
+  --atmosphere-gold: rgb(189 114 66 / .29);
+  --atmosphere-metal: #caa47b;
+  --atmosphere-thread: rgb(204 184 255 / .22);
+
+  --font-body: 'Inter', 'Segoe UI', Arial, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', 'Segoe UI', sans-serif;
+  --font-editorial: Georgia, 'Times New Roman', serif;
+  --fast: 190ms ease;
+  --gutter: clamp(1rem, 4.5vw, 4rem);
+  --section-gap: clamp(3.25rem, 8vw, 6.6rem);
+
+  /* Components */
+  --button-bg: var(--violet-300);
+  --button-fg: var(--midnight-950);
+  --button-hover: var(--violet-200);
+  --button-radius: .76rem;
+  --card-radius: 1.24rem;
+  --card-shadow: 0 12px 30px var(--shadow-color);
+  --input-bg: var(--midnight-900);
+  --input-border: var(--border-hover);
+}
+

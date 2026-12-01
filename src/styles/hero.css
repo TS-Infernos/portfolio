@@ -1,0 +1,89 @@
+﻿.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: var(--cinema-ink);
+}
+.hero-layout {
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: start;
+  gap: clamp(1rem, 3vw, 3rem);
+  min-height: 100svh;
+  padding-top: clamp(7.5rem, 14svh, 9rem);
+  padding-bottom: 5.6rem;
+}
+.hero-copy {
+  width: min(56%, 42rem);
+  padding: clamp(1.15rem, 3.3vw, 3rem);
+  border: 1px solid var(--glass-line);
+  border-radius: clamp(1.35rem, 3vw, 2.5rem);
+  background: var(--hero-glass);
+  box-shadow: var(--glass-shadow);
+}
+.hero-playback { display: flex; align-items: center; gap: .45rem; }
+.hero-greeting { margin-bottom: .75rem; color: var(--cinema-accent); font-weight: 700; }
+.hero h1 {
+  font-size: clamp(3.2rem, 6.3vw, 6.1rem);
+  font-family: var(--font-editorial);
+  font-weight: 500;
+  line-height: .96;
+  letter-spacing: -.073em;
+  text-wrap: initial;
+}
+.hero h1 span { color: var(--cinema-accent); font-style: italic; }
+.hero-brand { margin-top: 1.24rem; color: var(--cinema-ink); font-size: clamp(.95rem, 1.35vw, 1.14rem); font-weight: 650; }
+.hero-brand span { color: var(--cinema-accent); margin-inline: .3rem; }
+.hero .roles { display: flex; align-items: center; min-height: 3.05rem; gap: .35rem; margin-top: .7rem; }
+.hero .role-slot { display: grid; align-items: center; color: var(--cinema-accent); font-size: clamp(1rem, 1.7vw, 1.2rem); line-height: 1.2; font-weight: 720; }
+.role-slot > span { grid-area: 1 / 1; }
+.hero .role-control.icon-button { color: var(--cinema-accent); background: transparent; border-color: transparent; }
+.hero .role-control svg { width: .9rem; height: .9rem; }
+.hero-intro { color: var(--cinema-muted); max-width: 30.5rem; font-size: clamp(1rem, 1.35vw, 1.12rem); margin: .3rem 0 1.4rem; }
+.hero-actions { margin-bottom: 1rem; }
+.hero .button-primary { color: var(--cinema-bg); background: var(--cinema-accent); box-shadow: none; }
+.hero .button-primary:hover { background: var(--cinema-ink); }
+.hero :is(.button-secondary,.icon-button) { background: var(--cinema-glass); border-color: var(--cinema-line); color: var(--cinema-ink); }
+.hero :is(.button-secondary,.icon-button):hover { background: var(--cinema-hover); border-color: var(--cinema-accent); color: var(--cinema-ink); }
+.hero :focus-visible { outline-color: var(--cinema-accent); }
+.hero-controls { display: flex; position: absolute; inset: auto 0 1.35rem; justify-content: space-between; gap: .6rem; align-items: center; }
+.hero-controls button { min-height: 2.75rem; }
+.hero .scroll-link { display: inline-flex; align-items: center; min-height: 2.75rem; gap: .5rem; color: var(--cinema-muted); font-size: .88rem; font-weight: 650; }
+.hero .scroll-link:hover { color: var(--cinema-ink); }
+.scroll-link svg { color: var(--cinema-accent); }
+@media (max-width: 48rem) {
+  .hero-copy { width: 100%; }
+  .hero-layout { padding-top: calc(5rem + clamp(17rem, 47svh, 24rem)); }
+  .hero-playback .button { padding-inline: .55rem; font-size: .78rem; }
+  .hero h1 { font-size: clamp(2.85rem, 10.4vw, 5rem); }
+  .hero-greeting { margin-bottom: .5rem; }
+  .hero-brand { margin-top: 1rem; }
+  .hero .roles { margin-top: .45rem; }
+  .hero-controls { bottom: 1.05rem; }
+}
+
+
+.character-turn {
+  display: grid;
+  gap: .18rem;
+  min-inline-size: 7rem;
+  padding: .25rem .5rem;
+  color: var(--cinema-ink);
+  background: var(--cinema-glass);
+  border-radius: .55rem;
+  font-size: .75rem;
+  line-height: 1.1;
+}
+.character-turn input {
+  display: block;
+  width: 100%;
+  min-height: 1.5rem;
+  margin: 0;
+  accent-color: var(--cinema-accent);
+}
+@media (max-width: 40rem) {
+  .hero-controls { flex-wrap: wrap; }
+  .hero-layout { padding-bottom: 8.25rem; }
+  .hero-playback { flex-wrap: wrap; }
+}
