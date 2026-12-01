@@ -2,16 +2,14 @@ import { useEffect, useState } from 'react'
 import { ArrowDown, BriefcaseBusiness, Pause, Play } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ResumeAction, Socials } from '../components/shared'
+import { Introduction } from '../cinema/Introduction'
 import { person } from '../data/portfolio'
 
 const nameParts = person.name.split(' ')
 
-export function Hero({ scenePaused, toggleScene, angle, setAngle, characterAvailable }: {
+export function Hero({ scenePaused, toggleScene }: {
   scenePaused: boolean
   toggleScene: () => void
-  angle: number | null
-  setAngle: (value: number | null) => void
-  characterAvailable: boolean
 }) {
   const reduce = useReducedMotion()
   const [role, setRole] = useState(0)
@@ -55,12 +53,7 @@ export function Hero({ scenePaused, toggleScene, angle, setAngle, characterAvail
             {scenePaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
             {scenePaused ? 'Play background' : 'Pause background'}
           </button>}
-          {characterAvailable && <label className="character-turn">
-            <span>Character view</span>
-            <input type="range" min="0" max="100" value={Math.round((angle ?? 0) * 100)}
-              onChange={event => setAngle(Number(event.currentTarget.value) / 100)} />
-          </label>}
-          {angle !== null && <button className="button button-secondary" type="button" onClick={() => setAngle(null)}>Reset view</button>}
+          <Introduction scenePaused={scenePaused} />
         </div>
       </div>
     </div>

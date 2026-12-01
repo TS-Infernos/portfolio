@@ -11,29 +11,25 @@ import { Contact } from './sections/Contact'
 
 export default function App() {
   const [paused, setPaused] = useState(false)
-  const [angle, setAngle] = useState<number | null>(null)
-  const [characterAvailable, setCharacterAvailable] = useState(true)
 
   useLayoutEffect(() => {
     const id = window.location.hash.slice(1)
     if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
   }, [])
   return <>
-    <Atmosphere paused={paused} angle={angle} onCharacterUnavailable={() => setCharacterAvailable(false)} />
+    <Atmosphere paused={paused} />
     <a className="skip-link" href="#main">Skip to content</a>
     <Navigation />
     <main id="main" tabIndex={-1}>
       <Hero
         scenePaused={paused}
         toggleScene={() => setPaused(value => !value)}
-        angle={angle}
-        setAngle={setAngle}
-        characterAvailable={characterAvailable}
       />
       <About />
       <Education />
       <Skills />
       <Experience />
+      <div className="circuit-passage" id="circuit" aria-hidden="true" />
       <Projects />
       <Credentials />
       <Resume />
