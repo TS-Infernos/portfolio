@@ -1,56 +1,101 @@
-import { useEffect } from 'react'
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
-import { Character } from '../cinema/Character'
-import { CinematicWorld } from '../cinema/CinematicWorld'
+import { useEffect, useRef } from 'react'
+import { useReducedMotion, useScroll, motion } from 'motion/react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import type { CinemaEngine, CinemaStatus } from '../cinema/CinemaEngine'
+import type { QualityMode } from '../cinema/quality'
+import { asset } from '../data/assets'
 
-export function Atmosphere({ paused }: { paused: boolean }) {
-  const reduced = useReducedMotion()
-  const active = !paused && !reduced
-  const { scrollY, scrollYProgress } = useScroll()
-  const scroll = useSpring(scrollYProgress, { stiffness: 27, damping: 15 })
-  const pointerX = useSpring(0, { stiffness: 55, damping: 22 })
-  const pointerY = useSpring(0, { stiffness: 55, damping: 22 })
-  const viewportHeight = useMotionValue(1)
-  const distance = useTransform(() => Math.min(scrollY.get() / viewportHeight.get(), 1))
-  const fieldX = useTransform(() => scroll.get() * 28 + pointerX.get() * 10)
-  const fieldY = useTransform(() => scroll.get() * -18 + pointerY.get() * 8)
-  useEffect(() => {
-    const resize = () => viewportHeight.set(Math.max(1, window.innerHeight))
-    resize()
-    window.addEventListener('resize', resize)
-    return () => window.removeEventListener('resize', resize)
-  }, [viewportHeight])
+gsap.registerPlugin(ScrollTrigger)
+
+interface AtmosphereProps {
+  paused: boolean
+  qualityMode: QualityMode
+  engineRef: React.MutableRefObject<CinemaEngine | null>
+  onStatusChange: (status: CinemaStatus) => void
+  onWebglUnavailable: (unavailable: boolean) => void
+  webglUnavailable: boolean
+}
+
+export function Atmosphere({
+  paused,
+  qualityMode,
+  engineRef,
+  onStatusChange,
+  onWebglUnavailable,
+  webglUnavailable,
+}: AtmosphereProps) {
+  const reduced = Boolean(useReducedMotion())
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const { scrollYProgress } = useScroll()
 
   useEffect(() => {
-    if (!active) return
-    const reset = () => {
-      pointerX.set(0)
-      pointerY.set(0)
-    }
-    const move = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse') return
-      pointerX.set(event.clientX / window.innerWidth * 2 - 1)
-      pointerY.set(event.clientY / window.innerHeight * 2 - 1)
-    }
-    window.addEventListener('pointermove', move, { passive: true })
-    document.documentElement.addEventListener('pointerleave', reset)
-    window.addEventListener('blur', reset)
+    if (reduced) return
+    const canvas = canvasRef.current
+    if (!canvas) return
+
+    let disposed = false
+    let engine: CinemaEngine | null = null
+    let trigger: ScrollTrigger | null = null
+    let observer: ResizeObserver | null = null
+
+    const refresh = () => ScrollTrigger.refresh()
+
+    void import('../cinema/CinemaEngine').then(({ CinemaEngine }) => {
+      if (disposed) return
+      engine = new CinemaEngine({
+        canvas,
+        initialQuality: qualityMode,
+        onUnavailable: () => onWebglUnavailable(true),
+        onStatusChange,
+      })
+      engineRef.current = engine
+
+      // Hybrid GSAP ScrollTrigger + normalized page scroll mapping across the 7 connected scenes
+      trigger = ScrollTrigger.create({
+        start: 0,
+        end: () => Math.max(1, document.documentElement.scrollHeight - window.innerHeight),
+        onUpdate: self => {
+          engine?.setScrollProgress(self.progress)
+        },
+      })
+
+      observer = new ResizeObserver(refresh)
+      const main = document.querySelector('main')
+      if (main) observer.observe(main)
+      window.addEventListener('resize', refresh)
+    })
+
     return () => {
-      window.removeEventListener('pointermove', move)
-      document.documentElement.removeEventListener('pointerleave', reset)
-      window.removeEventListener('blur', reset)
-      reset()
+      disposed = true
+      observer?.disconnect()
+      window.removeEventListener('resize', refresh)
+      trigger?.kill()
+      engine?.dispose()
+      if (engineRef.current === engine) engineRef.current = null
     }
-  }, [active, pointerX, pointerY])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduced])
 
-  return <div className="atmosphere" data-paused={!active} aria-hidden="true">
-    <motion.div className="atmosphere-parallax" style={active ? { x: fieldX, y: fieldY } : undefined}>
-      <div className="atmosphere-field" />
-      <div className="atmosphere-halo" />
-    </motion.div>
-    <CinematicWorld paused={!active} />
-    <Character />
-    <motion.div className="atmosphere-scrim" style={{ opacity: distance }} />
-    {active && <motion.div className="site-progress" style={{ scaleX: scrollYProgress }} />}
-  </div>
+  useEffect(() => {
+    engineRef.current?.setPaused(paused)
+  }, [paused, engineRef])
+
+  useEffect(() => {
+    engineRef.current?.setQualityMode(qualityMode)
+  }, [qualityMode, engineRef])
+
+  return (
+    <div className="atmosphere" aria-hidden="true">
+      {!reduced && !webglUnavailable ? (
+        <canvas ref={canvasRef} className="cinema-webgl-canvas" />
+      ) : (
+        <div className="scene-camera">
+          <img className="scene-still" src={asset('images/cinema-arrival.webp')} alt="" fetchPriority="high" />
+        </div>
+      )}
+      <div className="scene-shade" />
+      {!reduced && <motion.div className="site-progress" style={{ scaleX: scrollYProgress }} />}
+    </div>
+  )
 }
